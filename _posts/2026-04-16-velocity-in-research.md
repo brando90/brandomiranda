@@ -7,7 +7,7 @@ section: meta-research
 
 *Brando Miranda — April 2026 · ~5 min read*
 
-**TL;DR.** Research feels slow because we grade ourselves on whether experiments *worked* — something largely outside our control. The better metric is **velocity**: the rate at which you reduce uncertainty in a chosen direction. Vectoring picks the riskiest question; velocity answers it as cheaply as possible. Be ruthless about core versus periphery (fake, mock, or skip everything inessential), and lean on $v = d/t$ — the fastest way to go faster is almost never doing *more*, it's doing less, faster, and ignoring the rest.
+**TL;DR.** Research feels slow because we grade ourselves on whether experiments *worked* — something largely outside our control. The better metric is **velocity**: the rate at which you reduce uncertainty in a chosen direction. Once vectoring gives you the riskiest question, look for the cheapest experiment that will answer it. Be ruthless about core versus periphery (fake, mock, or skip everything inessential), and lean on $v = d/t$ — the fastest way to go faster is almost never doing *more*, it's doing less, faster, and ignoring the rest.
 
 ---
 
@@ -25,11 +25,13 @@ Gowers — the mathematician — put it well. Research is an iterative process o
 
 ## Vectoring sets the question, velocity answers it
 
-Vectoring and velocity are different jobs. Vectoring — a term I borrow from [Michael Bernstein](https://hci.stanford.edu/msb/)'s [CS197](https://cs197.stanford.edu/) at Stanford — is picking the riskiest assumption in your project: usually your main hypothesis, the one tied to the objective you care about, which you don't yet know is true. If it's wrong, everything downstream dies. It's an abstract question: is assumption X actually valid? Is the metric the reason LLMs look like they have emergent jumps?
+Vectoring and velocity are different jobs. Vectoring — a term I borrow from [Michael Bernstein](https://hci.stanford.edu/msb/)'s [CS197](https://cs197.stanford.edu/) at Stanford — is picking the riskiest assumption in your project: usually your main hypothesis, the one tied to the objective you care about, which you don't yet know is true. If it's wrong, everything downstream dies. It's an abstract question: is assumption X actually valid?
 
 Velocity is what you do after vectoring. You have the question; now how do you answer it this week, with the least possible work? This separation matters because it's easy to conflate them and end up prototyping the wrong thing fast, or the right thing slowly. Pick the question first. Then sprint.
 
-The emergence-in-LLMs paper — our [*Mirage* paper](https://arxiv.org/abs/2304.15004) — is my favorite example. The vector was: maybe those sudden jumps in capability aren't intrinsic to scaling — maybe they're an artifact of the scoring metric. Fine. Now how do you test that as quickly as humanly possible? One line of code changes the metric from accuracy to token edit distance. Modular arithmetic instead of Persian QA, because you can generate modular arithmetic examples automatically in Python — no hiring Persian speakers, no new dataset. GPT-3.5 through the OpenAI API instead of training anything yourself, because the cluster and the GPUs and the out-of-memory errors are all someone else's problem. A plot in a week. That is velocity.
+Our [*Mirage* paper](https://arxiv.org/abs/2304.15004) is my favorite example. Maybe the scoring rule makes an ability look like it appeared all at once. Fine. How cheaply can you test that? We asked models in the InstructGPT/GPT-3 family to multiply two-digit numbers and add four-digit numbers. I like arithmetic for this because Python can give you both the problems and the answer key.
+
+We graded the same answers twice, first by exact-match accuracy, then by token edit distance. On four- and five-digit targets, the jump we saw with exact-match accuracy smoothed out. In [my walkthrough of writing the abstract]({% post_url 2026-12-03-how-i-write-a-machine-learning-abstract %}#how-i-get-from-a-comment-to-a-sentence), the three words I'd keep are *the same answers*. The second curve didn't cost us a single extra model call. That is velocity.
 
 ## Core versus periphery
 

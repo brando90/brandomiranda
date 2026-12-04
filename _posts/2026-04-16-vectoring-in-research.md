@@ -37,13 +37,13 @@ The output of a vectoring decision is a clear split between **core** and **perip
 
 ## A walkthrough: emergent abilities in LLMs
 
-The cleanest example I teach is the [*Mirage* paper](https://arxiv.org/abs/2304.15004) — the one arguing that "emergent abilities" of large language models are not a fundamental property of scale but an artifact of how we measure.
+The cleanest example I teach is the [*Mirage* paper](https://arxiv.org/abs/2304.15004) on the "emergent abilities" of large language models.
 
-The prior belief everyone held was that as you scaled model size, certain capabilities appeared as sharp, unpredictable jumps. The authors had a hunch this was wrong. Their hypothesis: the jumps are caused by other factors — the scoring metric, the size of the test set, or the sparse sampling of model scales on the x-axis.
+Prior work read a sharp, unpredictable jump in score as a sign that a new ability had appeared at a particular model size. Our hunch was that how we measured the ability could make gradual improvement look sudden. In Michael Bernstein's CS197 terms, that change in explanation is the bit flip. You can see it between [sentences two and three of our annotated *Mirage* abstract]({% post_url 2026-12-03-how-i-write-a-machine-learning-abstract %}#our-mirage-abstract-comments-and-all).
 
 Three candidate vectors. All important. All unknown. Which one do you pick?
 
-- **Vector A: the scoring metric.** Change the last layer of evaluation — from exact string match to something smoother like token edit distance or average accuracy.
+- **Vector A: the scoring metric.** Could the models be getting closer to the right answer while exact match still gives them zero? You can check by rescoring the outputs you already have.
 - **Vector B: the test set size.** If your benchmark has three examples and the model is small, the probability it gets anything right is near zero, which looks like a sudden jump when scale finally clears the threshold. Testing this means building bigger benchmarks — in something like Persian-language QA, hiring speakers, writing questions, validating them.
 - **Vector C: sparse sampling of model scales.** Add more points on the x-axis, especially at the large end. Training one foundation model costs at least a million dollars.
 
