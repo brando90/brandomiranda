@@ -39,7 +39,7 @@ The output of a vectoring decision is a clear split between **core** and **perip
 
 The cleanest example I teach is the [*Mirage* paper](https://arxiv.org/abs/2304.15004) on the "emergent abilities" of large language models.
 
-Prior work read a sharp, unpredictable jump in score as a sign that a new ability had appeared at a particular model size. Our hunch was that how we measured the ability could make gradual improvement look sudden. In Michael Bernstein's CS197 terms, that change in explanation is the bit flip. You can see it between [sentences two and three of our annotated *Mirage* abstract]({% post_url 2026-12-03-how-i-write-a-machine-learning-abstract %}#our-mirage-abstract-comments-and-all).
+Prior work read a sharp, unpredictable jump in score as a sign that a new ability had appeared at a particular model size. Our hunch was that how we measured the ability could make gradual improvement look sudden. In Michael Bernstein's CS197 terms, that change in explanation is the bit flip. You can see it between [sentences two and three of our annotated *Mirage* abstract]({{ '/2026/12/03/how-i-write-a-machine-learning-abstract.html' | relative_url }}#our-mirage-abstract-comments-and-all).
 
 Three candidate vectors. All important. All unknown. Which one do you pick?
 

@@ -31,7 +31,7 @@ Velocity is what you do after vectoring. You have the question; now how do you a
 
 Our [*Mirage* paper](https://arxiv.org/abs/2304.15004) is my favorite example. Maybe the scoring rule makes an ability look like it appeared all at once. Fine. How cheaply can you test that? We asked models in the InstructGPT/GPT-3 family to multiply two-digit numbers and add four-digit numbers. I like arithmetic for this because Python can give you both the problems and the answer key.
 
-We graded the same answers twice, first by exact-match accuracy, then by token edit distance. On four- and five-digit targets, the jump we saw with exact-match accuracy smoothed out. In [my walkthrough of writing the abstract]({% post_url 2026-12-03-how-i-write-a-machine-learning-abstract %}#how-i-get-from-a-comment-to-a-sentence), the three words I'd keep are *the same answers*. The second curve didn't cost us a single extra model call. That is velocity.
+We graded the same answers twice, first by exact-match accuracy, then by token edit distance. On four- and five-digit targets, the jump we saw with exact-match accuracy smoothed out. In [my walkthrough of writing the abstract]({{ '/2026/12/03/how-i-write-a-machine-learning-abstract.html' | relative_url }}#how-i-get-from-a-comment-to-a-sentence), the three words I'd keep are *the same answers*. The second curve didn't cost us a single extra model call. That is velocity.
 
 ## Core versus periphery
 
