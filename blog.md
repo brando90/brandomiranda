@@ -54,7 +54,7 @@ title: Blog
 
 ## Meta-Research: How to Do Research
 
-*Research practice — picking directions, moving fast, writing, and thriving in the community.*
+*Picking directions, moving fast for good reason, writing clearly, and thriving in the research community.*
 
 <ul class="post-list">{% for post in meta_posts %}
   <li>
