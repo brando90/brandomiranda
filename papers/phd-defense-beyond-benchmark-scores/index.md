@@ -19,5 +19,4 @@ A coding agent can prove every theorem it writes and still omit a requirement th
 
 These slides accompanied Brando Miranda’s PhD dissertation defense in Computer Science at Stanford University on December 10, 2026.
 
-Defense recording and audience Q&A
-https://youtu.be/TQZpOc5WwTE
+[Watch the defense and audience Q&A](https://youtu.be/TQZpOc5WwTE)
