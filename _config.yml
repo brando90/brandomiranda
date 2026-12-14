@@ -65,6 +65,7 @@ exclude:
   - CLAUDE.md
   - AGENTS.md
   - professional_documents/cvs/cvs_prompt.md
+  - papers/sdr_sync_config.json
 
 # Build settings
 theme: minima

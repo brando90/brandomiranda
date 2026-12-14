@@ -4,10 +4,11 @@
 set -euo pipefail
 
 HOME_DIR="${WWW_SYNC_HOME:-/dfs/scratch0/brando9}"
-REPO="${WWW_SYNC_REPO:-$HOME_DIR/brandomiranda-www}"
+WORK_DIR="${WWW_SYNC_WORK:-/tmp/brando9-www-sync}"
+REPO="${WWW_SYNC_REPO:-$WORK_DIR/brandomiranda-www}"
 GEM_HOME="${WWW_SYNC_GEM_HOME:-$HOME_DIR/gems/www}"
-MARKER="$HOME_DIR/www-published-sha"
-KNOWN_HOSTS="$HOME_DIR/.ssh/known_hosts"
+MARKER="$WORK_DIR/www-published-sha"
+KNOWN_HOSTS="$WORK_DIR/.ssh/known_hosts"
 PINNED_HOSTS="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/xenon_stanford_edu.known_hosts"
 PINNED_FINGERPRINT="SHA256:GxFkoKiDNAoOP90/6hc534TthXkj8UwYZZk5O1PbtfQ"
 REMOTE="${WWW_SYNC_REMOTE:-brando9@xenon.stanford.edu}"
@@ -16,12 +17,13 @@ export HOME="$HOME_DIR"
 export GEM_HOME
 export PATH="$GEM_HOME/bin:$HOME_DIR/ruby-3.4.11/x64/bin:/usr/bin:/bin"
 export GIT_TERMINAL_PROMPT=0
-export KRB5CCNAME="${KRB5CCNAME:-$HOME_DIR/krb5/www-sync.cc}"
+export KRB5CCNAME="${KRB5CCNAME:-$WORK_DIR/krb5/www-sync.cc}"
 RUBY_PREFIX="$HOME_DIR/ruby-3.4.11/x64"
 export LD_LIBRARY_PATH="$RUBY_PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export RUBYLIB="$RUBY_PREFIX/lib/ruby/3.4.0:$RUBY_PREFIX/lib/ruby/3.4.0/x86_64-linux:$RUBY_PREFIX/lib/ruby/site_ruby/3.4.0:$RUBY_PREFIX/lib/ruby/site_ruby/3.4.0/x86_64-linux${RUBYLIB:+:$RUBYLIB}"
 
-mkdir -p "$HOME_DIR/.ssh" "$(dirname "$KRB5CCNAME")"
+mkdir -p "$WORK_DIR" && chmod 700 "$WORK_DIR"
+mkdir -p "$WORK_DIR/.ssh" "$(dirname "$KRB5CCNAME")"
 kinit -kt "$HOME_DIR/.keytab" brando9@CS.STANFORD.EDU
 
 cd "$REPO"
