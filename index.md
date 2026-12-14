@@ -59,12 +59,13 @@ He later brought the same expertise to [Wise Agents](https://wiseagents.com/), a
 
 # Selected Publications [ [Full List] ](https://scholar.google.com/citations?user=_NQJoBkAAAAJ&hl=en)
 
-Selected publications are listed reverse-chronologically; see [Google Scholar](https://scholar.google.com/citations?user=_NQJoBkAAAAJ&hl=en) for the full list and citation metrics.
+Selected publications are listed reverse-chronologically; see [Google Scholar](https://scholar.google.com/citations?user=_NQJoBkAAAAJ&hl=en) for the full list and citation metrics, and [Papers & Preprints (Stanford SDR Mirrors)]({{ site.baseurl }}papers/) for crawlable landing pages and direct PDFs.
 
 VeriBench: End-to-End Formal Verification Benchmark for AI Coding Agents in Lean 4 (2026)
 *<strong>Brando Miranda</strong>, Srivatsava Daruru, Ethan S. Hersch, Zhanke Zhou, Allen Nie, Daneshvar Amrollahi, Leni Aniva, Iddah Mlauzi, et al.*
 [**[Blog / Project Page]**]({{ site.baseurl }}veribench/blog/veribench-launch/)
-[**[Preprint]**](https://purl.stanford.edu/nw314gc8770)
+[**[Mirror + PDF]**]({{ site.baseurl }}papers/veribench/)
+[**[SDR Preprint]**](https://purl.stanford.edu/nw314gc8770)
 
 CoDaPO: Confidence and Difficulty-Adaptive Policy Optimization for LLM Reasoning (2026)
 *Zhanke Zhou, Xiangyu Lu, Chentao Cao, <strong>Brando Miranda</strong>, Tongliang Liu, Bo Han, Sanmi Koyejo.*

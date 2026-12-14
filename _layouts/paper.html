@@ -1,0 +1,35 @@
+---
+layout: default
+---
+
+<article class="post">
+  <header class="post-header">
+    <h1 class="post-title">{{ page.citation_title | escape }}</h1>
+    {%- if page.display_authors %}
+    <p class="post-meta">{{ page.display_authors | join: ", " }}</p>
+    {%- elsif page.citation_authors %}
+    <p class="post-meta">{{ page.citation_authors | join: "; " }}</p>
+    {%- endif %}
+    <p class="post-meta">
+      {%- if page.citation_publication_date %}Date: {{ page.citation_publication_date | escape }}{% endif -%}
+      {%- if page.citation_doi %} &nbsp;&middot;&nbsp; DOI: <a href="https://doi.org/{{ page.citation_doi | escape }}">{{ page.citation_doi | escape }}</a>{% endif -%}
+    </p>
+  </header>
+
+  <p>
+    <a href="{{ site.baseurl }}papers/{{ page.paper_slug }}/{{ page.pdf_filename }}"><strong>[Download PDF]</strong></a>
+    &nbsp;&middot;&nbsp;
+    <a href="https://purl.stanford.edu/{{ page.sdr_druid }}"><strong>[Stanford Digital Repository]</strong></a>
+    {%- if page.citation_doi %}
+    &nbsp;&middot;&nbsp;
+    <a href="https://doi.org/{{ page.citation_doi | escape }}"><strong>[DOI]</strong></a>
+    {%- endif %}
+    &nbsp;&middot;&nbsp;
+    <a href="{{ site.baseurl }}papers/">[All Papers]</a>
+  </p>
+
+  <div class="post-content">
+    <h2>Abstract</h2>
+    {{ content }}
+  </div>
+</article>

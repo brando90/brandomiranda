@@ -37,6 +37,15 @@ redirect_to_canonical: true
 twitter_username: BrandoHablando
 github_username:  brando90
 
+header_pages:
+  - index.md
+  - papers/index.md
+  - blog.md
+  - stanford-ai-for-lean.md
+  - prospective-collaborations.md
+  - dance.md
+  - peformance-psychology.md
+
 
 
 exclude:
